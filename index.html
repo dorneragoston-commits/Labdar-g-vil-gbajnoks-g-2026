@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vébé Tippjáték 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pitch:#0a1f14;
+  --pitch2:#0f2a1a;
+  --pitch3:#163824;
+  --neon:#D4FF00;
+  --neon2:#b8e000;
+  --white:#f0f4f0;
+  --muted:rgba(240,244,240,0.55);
+  --muted2:rgba(240,244,240,0.2);
+  --muted3:rgba(240,244,240,0.08);
+  --card:#0f2a1a;
+  --card2:#163824;
+  --border:rgba(212,255,0,0.15);
+  --border2:rgba(212,255,0,0.35);
+  --rmd:6px;--rlg:12px;--rxl:18px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--pitch);color:var(--white);min-height:100vh;overflow-x:hidden}
+
+/* ---- PITCH LINES BG ---- */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(212,255,0,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,255,0,.03) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+.wrap{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;position:relative;z-index:1}
+
+/* ---- ANIMATIONS ---- */
+@keyframes floodlight{
+  0%{opacity:0;filter:brightness(0)}
+  30%{opacity:.3;filter:brightness(2)}
+  50%{opacity:1;filter:brightness(1.4)}
+  70%{opacity:.85;filter:brightness(1.1)}
+  100%{opacity:1;filter:brightness(1)}
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes goalPulse{
+  0%{box-shadow:0 0 0 0 rgba(212,255,0,.7)}
+  50%{box-shadow:0 0 0 12px rgba(212,255,0,0)}
+  100%{box-shadow:0 0 0 0 rgba(212,255,0,0)}
+}
+@keyframes ballBounce{
+  0%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-12px) rotate(90deg)}
+  50%{transform:translateY(0) rotate(180deg)}
+  75%{transform:translateY(-6px) rotate(270deg)}
+  100%{transform:translateY(0) rotate(360deg)}
+}
+@keyframes neonFlicker{
+  0%,100%{opacity:1}50%{opacity:.7}
+}
+@keyframes scoreCount{from{transform:scale(1.4);color:var(--neon)}to{transform:scale(1);color:var(--white)}}
+.flood{animation:floodlight .8s ease both}
+.su{animation:slideUp .4s ease both}
+.sl{animation:slideLeft .35s ease both}
+.sr{animation:slideRight .35s ease both}
+.pi{animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both}
+
+/* ---- HERO ---- */
+.hero{
+  background:var(--pitch2);
+  border:1px solid var(--border2);
+  border-radius:var(--rxl);
+  padding:1.75rem 1.75rem 1.5rem;
+  margin-bottom:1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  border:2px solid rgba(212,255,0,.1);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(212,255,0,.07);
+  pointer-events:none;
+}
+.hero-eyebrow{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--neon);text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.hero-eyebrow::before{content:'';width:20px;height:1px;background:var(--neon)}
+.hero-title{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:var(--white);line-height:1;margin-bottom:.25rem;letter-spacing:.02em}
+.hero-title span{color:var(--neon)}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:1.25rem}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--rmd);overflow:hidden}
+.hstat{flex:1;padding:.75rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--neon);line-height:1}
+.hstat-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hero-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(212,255,0,.12);border:1px solid var(--border2);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--neon);font-weight:500;margin-bottom:1rem}
+
+/* ---- TABS ---- */
+.tabs{display:flex;gap:2px;background:var(--pitch2);padding:3px;border-radius:var(--rlg);margin-bottom:1.5rem;border:1px solid var(--border)}
+.tab{flex:1;padding:9px 4px;border:none;background:none;cursor:pointer;font-size:12px;color:var(--muted);border-radius:var(--rmd);font-family:'Inter',inherit;font-weight:500;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:.01em;text-transform:uppercase}
+.tab.active{background:var(--neon);color:var(--pitch);font-weight:700}
+.tab:hover:not(.active){color:var(--white);background:var(--muted3)}
+.panel{display:none}.panel.active{display:block}
+
+/* ---- NAME BAR ---- */
+.namebar{display:flex;gap:8px;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap}
+.namebar input{flex:1;min-width:160px;height:42px;padding:0 14px;border:1px solid var(--border);border-radius:var(--rmd);font-size:14px;font-family:'Inter',inherit;background:var(--pitch2);color:var(--white);outline:none;transition:border-color .2s}
+.namebar input::placeholder{color:var(--muted)}
+.namebar input:focus{border-color:var(--neon2)}
+
+/* ---- BUTTONS ---- */
+.btn-g{background:var(--neon);color:var(--pitch);border:none;padding:0 20px;height:42px;border-radius:var(--rmd);cursor:pointer;font-size:13px;font-weight:700;font-family:'Inter',inherit;transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em}
+.btn-g:hover{background:var(--neon2);transform:translateY(-1px)}
+.btn-g:active{transform:scale(.97) translateY(0)}
+.btn-s{background:none;color:var(--white);border:1px solid var(--border);padding:0 16px;height:42px;border-radius:var(--rmd);cursor:pointer;font-size:13px;font-family:'Inter',inherit;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.btn-s:hover{border-color:var(--border2);background:var(--muted3)}
+
+/* ---- DAY LABEL ---- */
+.dlabel{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:.15em;color:var(--neon);text-transform:uppercase;margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:10px}
+.dlabel::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.today-badge{font-size:9px;background:var(--neon);color:var(--pitch);padding:2px 8px;border-radius:4px;font-weight:700;letter-spacing:.08em}
+
+/* ---- MATCH CARD ---- */
+.mcard{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--rlg);
+  padding:1.1rem 1.25rem;
+  margin-bottom:10px;
+  transition:border-color .2s,transform .15s;
+  position:relative;
+  overflow:hidden;
+}
+.mcard::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:transparent;transition:background .2s;border-radius:3px 0 0 3px;
+}
+.mcard.saved::before{background:var(--neon)}
+.mcard:hover{border-color:var(--border2);transform:translateX(2px)}
+.trow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tname{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;color:var(--white);letter-spacing:.02em}
+.vsdot{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--pitch3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:var(--muted);flex-shrink:0;font-weight:600;letter-spacing:.02em
+}
+.mmeta{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:.85rem}
+.pill{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.pg{background:rgba(212,255,0,.12);color:var(--neon);border:1px solid rgba(212,255,0,.2)}
+.pk{background:rgba(255,140,0,.1);color:#ffa040;border:1px solid rgba(255,140,0,.2)}
+.pf{background:rgba(255,215,0,.12);color:#ffd700;border:1px solid rgba(255,215,0,.25)}
+
+/* ---- SCORE INPUTS (scoreboard look) ---- */
+.irow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.irow label{font-size:11px;color:var(--muted);width:70px;flex-shrink:0;letter-spacing:.05em;text-transform:uppercase}
+.swrap{display:flex;align-items:center;gap:6px}
+.numInput{
+  width:48px;height:44px;text-align:center;
+  font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;
+  border:1px solid var(--border);border-radius:var(--rmd);
+  background:var(--pitch);color:var(--white);
+  outline:none;transition:all .2s;
+  -moz-appearance:textfield;
+}
+.numInput::-webkit-inner-spin-button,.numInput::-webkit-outer-spin-button{-webkit-appearance:none}
+.numInput:focus{border-color:var(--neon);color:var(--neon);box-shadow:0 0 0 3px rgba(212,255,0,.1)}
+.sdash{font-family:'Oswald',sans-serif;font-size:22px;color:var(--muted2);font-weight:400}
+
+/* ---- WINNER BUTTONS ---- */
+.wrow{display:flex;align-items:center;gap:6px;margin-top:.75rem;flex-wrap:wrap}
+.wrow label{font-size:11px;color:var(--muted);width:70px;flex-shrink:0;letter-spacing:.05em;text-transform:uppercase}
+.wbtn{
+  padding:5px 12px;border:1px solid var(--border);
+  border-radius:4px;background:none;cursor:pointer;
+  font-size:11px;color:var(--muted);font-family:'Inter',inherit;
+  font-weight:500;letter-spacing:.03em;transition:all .18s;
+}
+.wbtn:hover:not(.sel){border-color:var(--border2);color:var(--white)}
+.wbtn.sel{background:var(--neon);border-color:var(--neon);color:var(--pitch);font-weight:700;animation:popIn .2s cubic-bezier(.34,1.56,.64,1)}
+
+/* ---- SAVE BAR ---- */
+.sbar{display:flex;align-items:center;gap:10px;margin-top:1.25rem;flex-wrap:wrap}
+.smsg{font-size:13px;color:var(--neon);opacity:0;transition:opacity .3s;display:flex;align-items:center;gap:5px;font-weight:600}
+.smsg.show{opacity:1}
+.goal-flash{animation:goalPulse .6s ease}
+
+/* ---- LEADERBOARD ---- */
+.scbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.sccard{background:var(--card);border:1px solid var(--border);border-radius:var(--rlg);padding:.85rem 1rem;text-align:center}
+.sccard .n{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--neon);line-height:1}
+.sccard .l{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4;letter-spacing:.03em}
+.lbrow{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:var(--rlg);
+  margin-bottom:6px;background:var(--card);
+  border:1px solid var(--border);
+  transition:all .2s;
+}
+.lbrow:hover{border-color:var(--border2);transform:translateX(3px)}
+.lbrow.top{border-color:var(--neon);background:rgba(212,255,0,.06)}
+.lbrank{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;width:32px;text-align:center;flex-shrink:0}
+.lbname{flex:1;font-size:14px;font-weight:600;color:var(--white)}
+.lbdet{font-size:11px;color:var(--muted)}
+.lbpts{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--neon);min-width:55px;text-align:right}
+.lbpts span{font-size:11px;color:var(--muted);font-weight:400;margin-left:2px;font-family:'Inter',inherit}
+.pp{font-size:10px;padding:2px 7px;border-radius:4px;display:inline-block;font-weight:600}
+.pp3{background:rgba(212,255,0,.15);color:var(--neon);border:1px solid rgba(212,255,0,.25)}
+.pp1{background:rgba(255,215,0,.12);color:#ffd700;border:1px solid rgba(255,215,0,.2)}
+
+/* ---- ADMIN ---- */
+.abox{border:1px solid var(--border);border-radius:var(--rlg);padding:1.1rem 1.25rem;margin-bottom:1rem;background:var(--card)}
+.pwInput{width:160px;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:var(--rmd);font-family:'Inter',inherit;font-size:14px;background:var(--pitch2);color:var(--white);outline:none}
+.pwInput:focus{border-color:var(--neon)}
+.rbadge{padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;background:rgba(212,255,0,.15);color:var(--neon);border:1px solid var(--border2);font-family:'Oswald',sans-serif;letter-spacing:.05em}
+.note{font-size:12px;color:var(--muted);margin-top:.75rem;display:flex;align-items:center;gap:5px}
+.auto-tag{font-size:9px;background:rgba(255,215,0,.15);color:#ffd700;padding:1px 6px;border-radius:3px;margin-left:4px;font-weight:700;border:1px solid rgba(255,215,0,.2);letter-spacing:.05em}
+
+/* ---- BRACKET ---- */
+.bwrap{overflow-x:auto;padding-bottom:1rem}
+.bracket{display:flex;gap:0;align-items:stretch;min-width:620px}
+.bcol{display:flex;flex-direction:column;flex:1;min-width:100px}
+.bcolhead{
+  font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;
+  letter-spacing:.15em;color:var(--neon);text-align:center;
+  padding:.5rem .25rem .75rem;text-transform:uppercase;
+  border-bottom:1px solid var(--border);margin-bottom:.25rem;
+}
+.bslots{display:flex;flex-direction:column;justify-content:space-around;flex:1;padding:.25rem 4px}
+.bslot{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rmd);padding:6px 8px;margin:3px 2px;
+  cursor:pointer;transition:all .2s;position:relative;
+}
+.bslot:hover{border-color:var(--border2);transform:scale(1.02)}
+.bslot.filled{border-left:2px solid var(--neon)}
+.bslot.final{background:rgba(212,255,0,.1);border-color:var(--neon)}
+.bslot .bt{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;color:var(--white);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+.bslot .bs{font-size:10px;color:var(--muted);margin-top:2px;font-family:'Oswald',sans-serif}
+.bslot.filled .bs,.bslot.final .bs{color:var(--neon)}
+.bslot .bd{font-size:9px;color:var(--muted2);margin-top:1px}
+.bslot .bauto{font-size:9px;color:#ffd700;font-style:italic;margin-top:1px}
+.bcon{display:flex;flex-direction:column;justify-content:space-around;width:8px;flex-shrink:0;padding:.5rem 0}
+.bpair{display:flex;flex-direction:column;flex:1;justify-content:space-around}
+.bline{flex:1;border-right:1px solid var(--border2)}
+.bline.t{border-bottom:1px solid var(--border2)}
+.bline.b{border-top:1px solid var(--border2)}
+
+/* ---- MODAL ---- */
+.mbg{display:none;position:fixed;inset:0;background:rgba(5,12,8,.85);z-index:100;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+.mbg.open{display:flex}
+.modal{
+  background:var(--pitch2);border:1px solid var(--border2);
+  border-radius:var(--rxl);padding:1.75rem;max-width:380px;width:100%;
+  animation:popIn .25s ease;position:relative;
+}
+.modal h3{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;margin-bottom:1.25rem;color:var(--white);padding-right:2rem;letter-spacing:.03em}
+.mclose{position:absolute;top:1rem;right:1rem;background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted);line-height:1;transition:color .15s}
+.mclose:hover{color:var(--white)}
+.sep{height:1px;background:var(--border);margin:1rem 0}
+
+/* ---- GOAL ANIMATION ---- */
+.goal-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.goal-overlay.show{display:flex}
+.goal-text{
+  font-family:'Oswald',sans-serif;font-size:72px;font-weight:700;
+  color:var(--neon);letter-spacing:.1em;
+  animation:goalPop .8s cubic-bezier(.34,1.56,.64,1) both;
+  text-shadow:0 0 40px rgba(212,255,0,.6);
+}
+@keyframes goalPop{
+  0%{opacity:0;transform:scale(0.3) rotate(-5deg)}
+  60%{opacity:1;transform:scale(1.15) rotate(2deg)}
+  100%{opacity:0;transform:scale(1.3) rotate(0deg)}
+}
+.ball-spin{display:inline-block;animation:ballBounce .8s ease;margin-right:12px;font-size:56px}
+
+/* ---- MISC ---- */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:14px}
+.section-lbl{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--neon);text-transform:uppercase;margin:.75rem 0 .4rem}
+@media(max-width:520px){
+  .hero-title{font-size:26px}
+  .hstat-n{font-size:20px}
+  .tab{font-size:10px;padding:8px 2px}
+  .bracket{min-width:500px}
+  .bcol{min-width:82px}
+  .scbox{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- GOAL OVERLAY -->
+<div class="goal-overlay" id="goal-overlay">
+  <div class="goal-text"><span class="ball-spin">⚽</span>ELMENTVE!</div>
+</div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero flood" id="hero">
+  <div class="hero-eyebrow">FIFA World Cup 2026</div>
+  <div class="hero-title">Vébé <span>Tippjáték</span></div>
+  <div class="hero-sub" id="hnamel">Írd be a neved és tippelj!</div>
+  <div class="hero-chip" id="hchip"><i class="ti ti-ball-football" style="font-size:14px"></i> 0 meccs tippelve</div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n" id="hsp">0</div><div class="hstat-l">Tippelő</div></div>
+    <div class="hstat"><div class="hstat-n" id="hsm">62</div><div class="hstat-l">Meccs</div></div>
+    <div class="hstat"><div class="hstat-n" id="hsd">0</div><div class="hstat-l">Eredmény</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs su" style="animation-delay:.15s">
+  <button class="tab active" onclick="switchTab('tipps',this)"><i class="ti ti-pencil"></i> Tippek</button>
+  <button class="tab" onclick="switchTab('bracket',this)"><i class="ti ti-tournament"></i> Ágrajz</button>
+  <button class="tab" onclick="switchTab('lb',this)"><i class="ti ti-trophy"></i> Ranglétra</button>
+  <button class="tab" onclick="switchTab('admin',this)"><i class="ti ti-shield-lock"></i> Admin</button>
+</div>
+
+<!-- TIPPEK -->
+<div id="panel-tipps" class="panel active">
+  <div class="namebar su" style="animation-delay:.2s">
+    <input type="text" id="pname" placeholder="A neved (pl. Kiss Péter)" oninput="onNI()">
+    <button class="btn-s" onclick="loadTips()"><i class="ti ti-refresh"></i> Betöltés</button>
+  </div>
+  <div id="tmsg"></div>
+  <div id="mlist"></div>
+  <div class="sbar">
+    <button class="btn-g" onclick="saveTips()"><i class="ti ti-device-floppy"></i> Tippek mentése</button>
+    <span class="smsg" id="sok"><i class="ti ti-check"></i> Elmentve!</span>
+  </div>
+  <p class="note" style="margin-top:.75rem"><i class="ti ti-info-circle"></i> Tippek a böngésződben tárolódnak. * = éjjeli kezdés (CET).</p>
+</div>
+
+<!-- ÁGRAJZ -->
+<div id="panel-bracket" class="panel">
+  <p style="font-size:12px;color:var(--muted);margin-bottom:1.25rem;display:flex;align-items:center;gap:5px"><i class="ti ti-bolt" style="color:var(--neon)"></i> Kattints egy meccsre a tipped beírásához. Az admin által rögzített eredmények után a csapatok automatikusan lépnek tovább.</p>
+  <div class="bwrap"><div class="bracket" id="broot"></div></div>
+</div>
+
+<!-- RANGLÉTRA -->
+<div id="panel-lb" class="panel">
+  <div class="scbox su">
+    <div class="sccard"><div class="n">3 pt</div><div class="l">Telitalálat<br>(pontos eredmény)</div></div>
+    <div class="sccard"><div class="n">1 pt</div><div class="l">Helyes kimenetel<br>(gy / d / v)</div></div>
+    <div class="sccard"><div class="n">0 pt</div><div class="l">Tipp<br>nem jó</div></div>
+  </div>
+  <div id="lblist"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="panel-admin" class="panel">
+  <div class="abox su">
+    <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;margin-bottom:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase"><i class="ti ti-lock"></i> Admin belépés</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="password" class="pwInput" id="apw" placeholder="Jelszó">
+      <button class="btn-g" onclick="checkAdmin()">Belépés</button>
+      <span id="ast" style="font-size:13px;color:var(--muted)"></span>
+    </div>
+  </div>
+  <div id="acontent" style="display:none">
+    <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase;color:var(--white)">Valódi eredmények</div>
+    <p class="note" style="margin-bottom:.75rem"><i class="ti ti-bolt" style="color:var(--neon)"></i> Mentés után a győztesek automatikusan átlépnek a következő körbe.</p>
+    <div id="amatches"></div>
+    <div class="sbar">
+      <button class="btn-g" onclick="saveResults()"><i class="ti ti-check"></i> Eredmények mentése</button>
+      <span class="smsg" id="aok"><i class="ti ti-check"></i> Mentve!</span>
+    </div>
+    <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1rem">
+      <div class="section-lbl">Tippelők</div>
+      <div id="aplayers"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- MODAL -->
+<div class="mbg" id="mbg">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    <h3 id="mtitle">Meccs tippje</h3>
+    <div id="mbody"></div>
+    <div class="sep"></div>
+    <div class="sbar" style="margin-top:0">
+      <button class="btn-g" onclick="saveBTip()"><i class="ti ti-check"></i> Mentés</button>
+      <button class="btn-s" onclick="closeModal()">Mégse</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var ADMIN_PW='admin123';
+var adminOn=false;
+var modalMid=null;
+
+var NEXT={
+  k01:{next:'k17',slot:'home',who:'winner'},k02:{next:'k17',slot:'away',who:'winner'},
+  k03:{next:'k18',slot:'home',who:'winner'},k04:{next:'k18',slot:'away',who:'winner'},
+  k05:{next:'k19',slot:'home',who:'winner'},k06:{next:'k19',slot:'away',who:'winner'},
+  k07:{next:'k20',slot:'home',who:'winner'},k08:{next:'k20',slot:'away',who:'winner'},
+  k09:{next:'k21',slot:'home',who:'winner'},k10:{next:'k21',slot:'away',who:'winner'},
+  k11:{next:'k22',slot:'home',who:'winner'},k12:{next:'k22',slot:'away',who:'winner'},
+  k13:{next:'k23',slot:'home',who:'winner'},k14:{next:'k23',slot:'away',who:'winner'},
+  k15:{next:'k24',slot:'home',who:'winner'},k16:{next:'k24',slot:'away',who:'winner'},
+  k17:{next:'k25',slot:'home',who:'winner'},k18:{next:'k25',slot:'away',who:'winner'},
+  k19:{next:'k26',slot:'home',who:'winner'},k20:{next:'k26',slot:'away',who:'winner'},
+  k21:{next:'k27',slot:'home',who:'winner'},k22:{next:'k27',slot:'away',who:'winner'},
+  k23:{next:'k28',slot:'home',who:'winner'},k24:{next:'k28',slot:'away',who:'winner'},
+  k25:{next:'k29',slot:'home',who:'winner'},k26:{next:'k29',slot:'away',who:'winner'},
+  k27:{next:'k30',slot:'home',who:'winner'},k28:{next:'k30',slot:'away',who:'winner'},
+  k29:[{next:'k32',slot:'home',who:'winner'},{next:'k31',slot:'home',who:'loser'}],
+  k30:[{next:'k32',slot:'away',who:'winner'},{next:'k31',slot:'away',who:'loser'}]
+};
+
+var GM=[
+  {id:'g01',day:'Jún. 22. (ma)',ph:'J cs.',home:'Argentína',away:'Ausztria',time:'19:00'},
+  {id:'g02',day:'Jún. 22. (ma)',ph:'I cs.',home:'Franciaország',away:'Irak',time:'23:00'},
+  {id:'g03',day:'Jún. 22. (ma)',ph:'I cs.',home:'Norvégia',away:'Szenegál',time:'02:00*'},
+  {id:'g04',day:'Jún. 22. (ma)',ph:'J cs.',home:'Jordánia',away:'Algéria',time:'05:00*'},
+  {id:'g05',day:'Jún. 23.',ph:'K cs.',home:'Portugália',away:'Üzbegisztán',time:'19:00'},
+  {id:'g06',day:'Jún. 23.',ph:'L cs.',home:'Anglia',away:'Ghána',time:'22:00'},
+  {id:'g07',day:'Jún. 23.',ph:'L cs.',home:'Panama',away:'Horvátország',time:'01:00*'},
+  {id:'g08',day:'Jún. 23.',ph:'K cs.',home:'Kolumbia',away:'Kongó DR',time:'04:00*'},
+  {id:'g09',day:'Jún. 24.',ph:'B cs.',home:'Svájc',away:'Kanada',time:'21:00'},
+  {id:'g10',day:'Jún. 24.',ph:'B cs.',home:'Bosznia-H.',away:'Katar',time:'21:00'},
+  {id:'g11',day:'Jún. 24.',ph:'C cs.',home:'Skócia',away:'Brazília',time:'00:00*'},
+  {id:'g12',day:'Jún. 24.',ph:'C cs.',home:'Marokkó',away:'Haiti',time:'00:00*'},
+  {id:'g13',day:'Jún. 24.',ph:'A cs.',home:'Csehország',away:'Mexikó',time:'03:00*'},
+  {id:'g14',day:'Jún. 24.',ph:'A cs.',home:'Dél-Afrika',away:'Dél-Korea',time:'03:00*'},
+  {id:'g15',day:'Jún. 25.',ph:'E cs.',home:'Ecuador',away:'Németország',time:'22:00'},
+  {id:'g16',day:'Jún. 25.',ph:'E cs.',home:'Curaçao',away:'Elefántcsontpart',time:'22:00'},
+  {id:'g17',day:'Jún. 25.',ph:'F cs.',home:'Japán',away:'Svédország',time:'01:00*'},
+  {id:'g18',day:'Jún. 25.',ph:'F cs.',home:'Tunézia',away:'Hollandia',time:'01:00*'},
+  {id:'g19',day:'Jún. 25.',ph:'D cs.',home:'Törökország',away:'USA',time:'04:00*'},
+  {id:'g20',day:'Jún. 25.',ph:'D cs.',home:'Paraguay',away:'Ausztrália',time:'04:00*'},
+  {id:'g21',day:'Jún. 26.',ph:'I cs.',home:'Norvégia',away:'Franciaország',time:'21:00'},
+  {id:'g22',day:'Jún. 26.',ph:'I cs.',home:'Szenegál',away:'Irak',time:'21:00'},
+  {id:'g23',day:'Jún. 26.',ph:'H cs.',home:'Zöld-foki-sz.',away:'Szaúd-Arábia',time:'02:00*'},
+  {id:'g24',day:'Jún. 26.',ph:'H cs.',home:'Uruguay',away:'Spanyolország',time:'02:00*'},
+  {id:'g25',day:'Jún. 26.',ph:'G cs.',home:'Egyiptom',away:'Irán',time:'05:00*'},
+  {id:'g26',day:'Jún. 26.',ph:'G cs.',home:'Új-Zéland',away:'Belgium',time:'05:00*'},
+  {id:'g27',day:'Jún. 27.',ph:'J cs.',home:'Jordánia',away:'Argentína',time:'02:00*'},
+  {id:'g28',day:'Jún. 27.',ph:'J cs.',home:'Algéria',away:'Ausztria',time:'02:00*'},
+  {id:'g29',day:'Jún. 27.',ph:'L cs.',home:'Panama',away:'Anglia',time:'02:00*'},
+  {id:'g30',day:'Jún. 27.',ph:'L cs.',home:'Horvátország',away:'Ghána',time:'02:00*'}
+];
+var KM=[
+  {id:'k01',round:'R32',date:'Jún. 28.',home:'A2 gyz.',away:'B2 hely.'},
+  {id:'k02',round:'R32',date:'Jún. 29.',home:'C gyz.',away:'F2 hely.'},
+  {id:'k03',round:'R32',date:'Jún. 29.',home:'E gyz.',away:'Lj.3.(A/B/C/D/F)'},
+  {id:'k04',round:'R32',date:'Jún. 29.',home:'F gyz.',away:'C2 hely.'},
+  {id:'k05',round:'R32',date:'Jún. 30.',home:'E2 hely.',away:'I2 hely.'},
+  {id:'k06',round:'R32',date:'Jún. 30.',home:'I gyz.',away:'Lj.3.(C/D/F/G/H)'},
+  {id:'k07',round:'R32',date:'Jún. 30.',home:'A gyz.',away:'Lj.3.(C/E/F/H/I)'},
+  {id:'k08',round:'R32',date:'Júl. 1.',home:'L gyz.',away:'Lj.3.(E/H/I/J/K)'},
+  {id:'k09',round:'R32',date:'Júl. 1.',home:'G gyz.',away:'Lj.3.(A/E/H/I/J)'},
+  {id:'k10',round:'R32',date:'Júl. 1.',home:'D gyz.',away:'Lj.3.(B/E/F/I/J)'},
+  {id:'k11',round:'R32',date:'Júl. 2.',home:'H gyz.',away:'J2 hely.'},
+  {id:'k12',round:'R32',date:'Júl. 2.',home:'K2 hely.',away:'L2 hely.'},
+  {id:'k13',round:'R32',date:'Júl. 2.',home:'B gyz.',away:'Lj.3.(E/F/G/I/J)'},
+  {id:'k14',round:'R32',date:'Júl. 3.',home:'D2 hely.',away:'G2 hely.'},
+  {id:'k15',round:'R32',date:'Júl. 3.',home:'J gyz.',away:'H2 hely.'},
+  {id:'k16',round:'R32',date:'Júl. 3.',home:'K gyz.',away:'Lj.3.(D/E/I/J/L)'},
+  {id:'k17',round:'R16',date:'Júl. 4.',home:'k01 gyz.',away:'k02 gyz.'},
+  {id:'k18',round:'R16',date:'Júl. 4.',home:'k03 gyz.',away:'k04 gyz.'},
+  {id:'k19',round:'R16',date:'Júl. 5.',home:'k05 gyz.',away:'k06 gyz.'},
+  {id:'k20',round:'R16',date:'Júl. 5.',home:'k07 gyz.',away:'k08 gyz.'},
+  {id:'k21',round:'R16',date:'Júl. 6.',home:'k09 gyz.',away:'k10 gyz.'},
+  {id:'k22',round:'R16',date:'Júl. 6.',home:'k11 gyz.',away:'k12 gyz.'},
+  {id:'k23',round:'R16',date:'Júl. 7.',home:'k13 gyz.',away:'k14 gyz.'},
+  {id:'k24',round:'R16',date:'Júl. 7.',home:'k15 gyz.',away:'k16 gyz.'},
+  {id:'k25',round:'Negyed',date:'Júl. 9.',home:'k17 gyz.',away:'k18 gyz.'},
+  {id:'k26',round:'Negyed',date:'Júl. 10.',home:'k19 gyz.',away:'k20 gyz.'},
+  {id:'k27',round:'Negyed',date:'Júl. 11.',home:'k21 gyz.',away:'k22 gyz.'},
+  {id:'k28',round:'Negyed',date:'Júl. 11.',home:'k23 gyz.',away:'k24 gyz.'},
+  {id:'k29',round:'Elődöntő',date:'Júl. 14.',home:'k25 gyz.',away:'k26 gyz.'},
+  {id:'k30',round:'Elődöntő',date:'Júl. 15.',home:'k27 gyz.',away:'k28 gyz.'},
+  {id:'k31',round:'Bronz',date:'Júl. 18.',home:'k29 veszt.',away:'k30 veszt.'},
+  {id:'k32',round:'Döntő',date:'Júl. 19.',home:'k29 gyz.',away:'k30 gyz.'}
+];
+var ALL=GM.concat(KM);
+
+function gs(){try{return JSON.parse(localStorage.getItem('vebe26')||'{}')}catch(e){return{}}}
+function ss(d){localStorage.setItem('vebe26',JSON.stringify(d))}
+
+function computeKoTeams(results){
+  var res=results||{}; var kt={};
+  for(var i=0;i<KM.length;i++){
+    var m=KM[i];
+    var rH=res[m.id+'h']; var rA=res[m.id+'a'];
+    if(rH===undefined||rA===undefined) continue;
+    var homeTeam=kt[m.id+'_home']||m.home;
+    var awayTeam=kt[m.id+'_away']||m.away;
+    var winner=rH>=rA?homeTeam:awayTeam;
+    var loser=rH>=rA?awayTeam:homeTeam;
+    var rule=NEXT[m.id];
+    if(!rule) continue;
+    var rules=Array.isArray(rule)?rule:[rule];
+    for(var j=0;j<rules.length;j++){
+      var r=rules[j];
+      kt[r.next+'_'+r.slot]=r.who==='loser'?loser:winner;
+    }
+  }
+  return kt;
+}
+
+function onNI(){
+  var n=document.getElementById('pname').value.trim();
+  document.getElementById('hnamel').textContent=n?'Üdv, '+n+'! Tippelj bátran.':'Írd be a neved és tippelj!';
+  updateStats();
+}
+function updateStats(){
+  var d=gs();
+  document.getElementById('hsp').textContent=Object.keys(d.tips||{}).length;
+  var res=d.results||{};
+  document.getElementById('hsd').textContent=ALL.filter(function(m){return res[m.id+'h']!==undefined;}).length;
+  var n=document.getElementById('pname').value.trim();
+  var t=(d.tips||{})[n]||{};
+  var cnt=ALL.filter(function(m){return t[m.id+'h']!==undefined;}).length;
+  document.getElementById('hchip').innerHTML='<i class="ti ti-ball-football" style="font-size:14px"></i> '+cnt+' meccs tippelve';
+}
+function pillC(ph){
+  if(!ph) return 'pk';
+  if(ph.indexOf('cs.')>=0) return 'pg';
+  if(ph==='Döntő'||ph==='Bronz') return 'pf';
+  return 'pk';
+}
+
+function renderMatches(){
+  var d=gs(); var n=document.getElementById('pname').value.trim();
+  var t=(d.tips||{})[n]||{}; var res=d.results||{}; var kt=computeKoTeams(res);
+  var html=''; var lastDay='';
+  for(var i=0;i<GM.length;i++){
+    var m=GM[i];
+    if(m.day!==lastDay){
+      var isTd=m.day.indexOf('ma')>=0;
+      html+='<div class="dlabel" style="animation-delay:'+(i*.02)+'s">';
+      html+=m.day+(isTd?' <span class="today-badge">Ma</span>':'')+' </div>';
+      lastDay=m.day;
+    }
+    var tH=t[m.id+'h']; var tA=t[m.id+'a']; var hasTip=tH!==undefined;
+    html+='<div class="mcard su '+(hasTip?'saved':'')+'" style="animation-delay:'+(i*.03)+'s" id="mc-'+m.id+'">';
+    html+='<div class="trow"><span class="tname">'+m.home+'</span><div class="vsdot">vs</div><span class="tname">'+m.away+'</span></div>';
+    html+='<div class="mmeta"><i class="ti ti-clock" style="font-size:11px"></i>'+m.time+' &nbsp;&middot;&nbsp; <span class="pill '+pillC(m.ph)+'">'+m.ph+'</span></div>';
+    html+='<div class="irow"><label>Tipped</label><div class="swrap">';
+    html+='<input type="number" class="numInput" min="0" max="20" id="'+m.id+'h" value="'+(hasTip?tH:'')+'" placeholder="0" oninput="onSI(\''+m.id+'\')">';
+    html+='<span class="sdash">:</span>';
+    html+='<input type="number" class="numInput" min="0" max="20" id="'+m.id+'a" value="'+(hasTip?tA:'')+'" placeholder="0" oninput="onSI(\''+m.id+'\')">';
+    html+='</div></div></div>';
+  }
+  html+='<div class="dlabel" style="margin-top:2rem">Kieséses szakasz</div>';
+  var lastR='';
+  for(var j=0;j<KM.length;j++){
+    var km=KM[j];
+    if(km.round!==lastR){
+      var rl={R32:'32-es kör',R16:'16-os kör',Negyed:'Negyeddöntő',Elődöntő:'Elődöntő',Bronz:'3. hely',Döntő:'Döntő'};
+      html+='<div class="section-lbl">'+(rl[km.round]||km.round)+'</div>';
+      lastR=km.round;
+    }
+    var ktH=t[km.id+'h']; var ktA=t[km.id+'a']; var ktW=t[km.id+'w'];
+    var kHas=ktH!==undefined;
+    var isPf=km.round==='Döntő'||km.round==='Bronz';
+    var hl=kt[km.id+'_home']||km.home; var al=kt[km.id+'_away']||km.away;
+    var isAuto=(kt[km.id+'_home']&&kt[km.id+'_home']!==km.home)||(kt[km.id+'_away']&&kt[km.id+'_away']!==km.away);
+    html+='<div class="mcard '+(kHas?'saved':'')+'" id="mc-'+km.id+'">';
+    html+='<div class="trow"><span class="tname">'+hl+'</span>';
+    if(isAuto) html+='<span class="auto-tag">AUTO</span>';
+    html+='<div class="vsdot">vs</div><span class="tname">'+al+'</span></div>';
+    html+='<div class="mmeta"><i class="ti ti-calendar" style="font-size:11px"></i>'+km.date+' &nbsp;&middot;&nbsp; <span class="pill '+(isPf?'pf':'pk')+'">'+km.round+'</span></div>';
+    html+='<div class="irow"><label>Tipped</label><div class="swrap">';
+    html+='<input type="number" class="numInput" min="0" max="20" id="'+km.id+'h" value="'+(kHas?ktH:'')+'" placeholder="0" oninput="onSI(\''+km.id+'\')">';
+    html+='<span class="sdash">:</span>';
+    html+='<input type="number" class="numInput" min="0" max="20" id="'+km.id+'a" value="'+(kHas?ktA:'')+'" placeholder="0" oninput="onSI(\''+km.id+'\')">';
+    html+='</div></div>';
+    html+='<div class="wrow"><label>Továbbjutó</label>';
+    html+='<button class="wbtn'+(ktW==='home'?' sel':'')+'" id="'+km.id+'w1" onclick="selW(\''+km.id+'\',\'home\')">'+hl.substring(0,16)+'</button>';
+    html+='<button class="wbtn'+(ktW==='away'?' sel':'')+'" id="'+km.id+'w2" onclick="selW(\''+km.id+'\',\'away\')">'+al.substring(0,16)+'</button>';
+    html+='<button class="wbtn'+(ktW==='hossz'?' sel':'')+'" id="'+km.id+'w3" onclick="selW(\''+km.id+'\',\'hossz\')">Hosszabb.</button>';
+    html+='</div></div>';
+  }
+  document.getElementById('mlist').innerHTML=html;
+}
+
+function onSI(mid){
+  var h=document.getElementById(mid+'h').value; var a=document.getElementById(mid+'a').value;
+  if(h!==''&&a!==''){var el=document.getElementById('mc-'+mid);if(el)el.classList.add('saved');}
+}
+function selW(mid,side){
+  [mid+'w1',mid+'w2',mid+'w3'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('sel');});
+  var t=side==='home'?mid+'w1':side==='away'?mid+'w2':mid+'w3';
+  var tel=document.getElementById(t);if(tel)tel.classList.add('sel');
+}
+function loadTips(){
+  var n=document.getElementById('pname').value.trim();
+  if(!n){flash('tmsg','Adj meg egy nevet!');return;}
+  renderMatches(); flash('tmsg','Tippjeid betöltve!',true);
+}
+function saveTips(){
+  var n=document.getElementById('pname').value.trim();
+  if(!n){flash('tmsg','Előbb add meg a neved!');return;}
+  var d=gs();if(!d.tips)d.tips={};if(!d.tips[n])d.tips[n]={};
+  for(var i=0;i<ALL.length;i++){
+    var m=ALL[i];
+    var hEl=document.getElementById(m.id+'h');var aEl=document.getElementById(m.id+'a');
+    if(hEl&&aEl&&hEl.value!==''&&aEl.value!==''){d.tips[n][m.id+'h']=parseInt(hEl.value,10);d.tips[n][m.id+'a']=parseInt(aEl.value,10);}
+    if(m.round){
+      var w=null;
+      var w1=document.getElementById(m.id+'w1');var w2=document.getElementById(m.id+'w2');var w3=document.getElementById(m.id+'w3');
+      if(w1&&w1.classList.contains('sel'))w='home';else if(w2&&w2.classList.contains('sel'))w='away';else if(w3&&w3.classList.contains('sel'))w='hossz';
+      if(w)d.tips[n][m.id+'w']=w;
+    }
+  }
+  ss(d); showGoal(); updateStats(); renderLeaderboard(); renderMatches(); renderBracket();
+}
+function flash(elId,txt,ok){
+  var el=document.getElementById(elId);
+  var color=ok?'var(--neon)':'#ff6b6b';
+  el.innerHTML='<div style="padding:10px 14px;border-radius:var(--rmd);font-size:13px;border:1px solid '+(ok?'var(--border2)':'rgba(255,107,107,.3)')+';background:var(--card);color:'+color+';margin-bottom:.75rem;animation:popIn .25s ease;font-weight:500">'+txt+'</div>';
+  setTimeout(function(){el.innerHTML='';},3000);
+}
+function showMsg(id){var el=document.getElementById(id);el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2500);}
+function showGoal(){
+  var o=document.getElementById('goal-overlay');
+  o.classList.add('show');
+  setTimeout(function(){o.classList.remove('show');},900);
+  showMsg('sok');
+}
+
+function renderBracket(){
+  var d=gs();var n=document.getElementById('pname').value.trim();
+  var t=(d.tips||{})[n]||{};var res=d.results||{};var kt=computeKoTeams(res);
+  var root=document.getElementById('broot');root.innerHTML='';
+  var rounds=['R32','R16','Negyed','Elődöntő'];
+  var rl={R32:'32-es',R16:'16-os',Negyed:'Negyed',Elődöntő:'Elődöntő'};
+  for(var ri=0;ri<rounds.length;ri++){
+    var r=rounds[ri];
+    var matches=KM.filter(function(m){return m.round===r;});
+    var col=document.createElement('div');col.className='bcol';
+    var head=document.createElement('div');head.className='bcolhead';head.textContent=rl[r];col.appendChild(head);
+    var slots=document.createElement('div');slots.className='bslots';
+    for(var mi=0;mi<matches.length;mi++){
+      var m=matches[mi];
+      var tH=t[m.id+'h'];var tA=t[m.id+'a'];
+      var rH=res[m.id+'h'];var rA=res[m.id+'a'];
+      var hasTip=tH!==undefined;
+      var hl=kt[m.id+'_home']||m.home;var al=kt[m.id+'_away']||m.away;
+      var isAuto=(kt[m.id+'_home']&&kt[m.id+'_home']!==m.home)||(kt[m.id+'_away']&&kt[m.id+'_away']!==m.away);
+      var slot=document.createElement('div');
+      slot.className='bslot'+(hasTip?' filled':'');
+      slot.style.animationDelay=(mi*.05)+'s';
+      slot.onclick=(function(mid){return function(){openModal(mid);};})(m.id);
+      var bt1=document.createElement('div');bt1.className='bt';bt1.textContent=hl.substring(0,13);
+      var sep=document.createElement('div');sep.style.cssText='border-top:1px solid rgba(212,255,0,.1);margin:3px 0';
+      var bt2=document.createElement('div');bt2.className='bt';bt2.textContent=al.substring(0,13);
+      slot.appendChild(bt1);slot.appendChild(sep);slot.appendChild(bt2);
+      if(isAuto){var at=document.createElement('div');at.className='bauto';at.textContent='▶ auto';slot.appendChild(at);}
+      if(hasTip){var sc=document.createElement('div');sc.className='bs';sc.textContent=tH+' : '+tA;slot.appendChild(sc);}
+      if(rH!==undefined){var rc=document.createElement('div');rc.className='bs';rc.style.fontWeight='700';rc.textContent=rH+':'+rA+' ✓';slot.appendChild(rc);}
+      var dt=document.createElement('div');dt.className='bd';dt.textContent=m.date;slot.appendChild(dt);
+      slots.appendChild(slot);
+    }
+    col.appendChild(slots);root.appendChild(col);
+    if(ri<rounds.length-1){
+      var con=document.createElement('div');con.className='bcon';
+      var pc=Math.ceil(matches.length/2);
+      for(var pi=0;pi<pc;pi++){
+        var pair=document.createElement('div');pair.className='bpair';
+        var lt=document.createElement('div');lt.className='bline t';
+        var lb=document.createElement('div');lb.className='bline b';
+        pair.appendChild(lt);pair.appendChild(lb);con.appendChild(pair);
+      }
+      root.appendChild(con);
+    }
+  }
+  var fcol=document.createElement('div');fcol.className='bcol';
+  var fh=document.createElement('div');fh.className='bcolhead';fh.textContent='Döntők';fcol.appendChild(fh);
+  var fs=document.createElement('div');fs.className='bslots';
+  ['Bronz','Döntő'].forEach(function(r){
+    var fm=null;for(var i=0;i<KM.length;i++){if(KM[i].round===r){fm=KM[i];break;}}
+    if(!fm)return;
+    var tH=t[fm.id+'h'];var tA=t[fm.id+'a'];
+    var rH=res[fm.id+'h'];var rA=res[fm.id+'a'];
+    var hasTip=tH!==undefined;var isFinal=r==='Döntő';
+    var hl=kt[fm.id+'_home']||fm.home;var al=kt[fm.id+'_away']||fm.away;
+    var isAuto=(kt[fm.id+'_home']&&kt[fm.id+'_home']!==fm.home)||(kt[fm.id+'_away']&&kt[fm.id+'_away']!==fm.away);
+    var slot=document.createElement('div');
+    slot.className='bslot'+(isFinal?' final':hasTip?' filled':'');
+    slot.onclick=(function(mid){return function(){openModal(mid);};})(fm.id);
+    var lbl=document.createElement('div');lbl.className='bd';lbl.style.marginBottom='4px';
+    lbl.textContent=(r==='Bronz'?'🥉 3. hely':'🏆 Döntő')+' · '+fm.date;
+    var bt1=document.createElement('div');bt1.className='bt';bt1.textContent=hl.substring(0,13);
+    var sep2=document.createElement('div');sep2.style.cssText='border-top:1px solid rgba(212,255,0,.1);margin:3px 0';
+    var bt2=document.createElement('div');bt2.className='bt';bt2.textContent=al.substring(0,13);
+    slot.appendChild(lbl);slot.appendChild(bt1);slot.appendChild(sep2);slot.appendChild(bt2);
+    if(isAuto){var at2=document.createElement('div');at2.className='bauto';at2.textContent='▶ auto';slot.appendChild(at2);}
+    if(hasTip){var sc2=document.createElement('div');sc2.className='bs';sc2.textContent=tH+' : '+tA;slot.appendChild(sc2);}
+    if(rH!==undefined){var rc2=document.createElement('div');rc2.className='bs';rc2.style.fontWeight='700';rc2.textContent=rH+':'+rA+' ✓';slot.appendChild(rc2);}
+    fs.appendChild(slot);
+  });
+  fcol.appendChild(fs);root.appendChild(fcol);
+}
+
+function openModal(mid){
+  var m=null;for(var i=0;i<ALL.length;i++){if(ALL[i].id===mid){m=ALL[i];break;}}if(!m)return;
+  var n=document.getElementById('pname').value.trim();
+  if(!n){alert('Előbb add meg a neved a Tippek fülön!');return;}
+  var d=gs();var t=(d.tips||{})[n]||{};
+  var res=d.results||{};var kt=computeKoTeams(res);
+  var tH=t[mid+'h'];var tA=t[mid+'a'];var tW=t[mid+'w'];
+  modalMid=mid;
+  var hl=kt[mid+'_home']||m.home;var al=kt[mid+'_away']||m.away;
+  document.getElementById('mtitle').textContent=hl+' – '+al;
+  var isKO=!!m.round;
+  var body='<div class="irow" style="margin-bottom:.75rem"><label>Tipped</label><div class="swrap">';
+  body+='<input type="number" class="numInput" min="0" max="20" id="bm-h" value="'+(tH!==undefined?tH:'')+'" placeholder="0">';
+  body+='<span class="sdash">:</span>';
+  body+='<input type="number" class="numInput" min="0" max="20" id="bm-a" value="'+(tA!==undefined?tA:'')+'" placeholder="0">';
+  body+='</div></div>';
+  if(isKO){
+    body+='<div class="wrow"><label>Továbbjutó</label>';
+    body+='<button class="wbtn'+(tW==='home'?' sel':'')+'" id="bm-w1" onclick="bmSelW(\'home\')">'+hl.substring(0,16)+'</button>';
+    body+='<button class="wbtn'+(tW==='away'?' sel':'')+'" id="bm-w2" onclick="bmSelW(\'away\')">'+al.substring(0,16)+'</button>';
+    body+='<button class="wbtn'+(tW==='hossz'?' sel':'')+'" id="bm-w3" onclick="bmSelW(\'hossz\')">Hosszabb.</button>';
+    body+='</div>';
+  }
+  document.getElementById('mbody').innerHTML=body;
+  document.getElementById('mbg').classList.add('open');
+}
+function bmSelW(side){
+  ['bm-w1','bm-w2','bm-w3'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('sel');});
+  var t=side==='home'?'bm-w1':side==='away'?'bm-w2':'bm-w3';
+  var tel=document.getElementById(t);if(tel)tel.classList.add('sel');
+}
+function closeModal(){document.getElementById('mbg').classList.remove('open');modalMid=null;}
+function saveBTip(){
+  if(!modalMid)return;
+  var n=document.getElementById('pname').value.trim();if(!n)return;
+  var h=document.getElementById('bm-h').value;var a=document.getElementById('bm-a').value;
+  var d=gs();if(!d.tips)d.tips={};if(!d.tips[n])d.tips[n]={};
+  if(h!==''&&a!==''){d.tips[n][modalMid+'h']=parseInt(h,10);d.tips[n][modalMid+'a']=parseInt(a,10);}
+  var m=null;for(var i=0;i<ALL.length;i++){if(ALL[i].id===modalMid){m=ALL[i];break;}}
+  if(m&&m.round){
+    var w=null;
+    var w1=document.getElementById('bm-w1');var w2=document.getElementById('bm-w2');var w3=document.getElementById('bm-w3');
+    if(w1&&w1.classList.contains('sel'))w='home';else if(w2&&w2.classList.contains('sel'))w='away';else if(w3&&w3.classList.contains('sel'))w='hossz';
+    if(w)d.tips[n][modalMid+'w']=w;
+  }
+  ss(d);closeModal();showGoal();updateStats();renderBracket();renderLeaderboard();
+}
+
+function calcPts(tH,tA,rH,rA){
+  if(rH===undefined||tH===undefined)return null;
+  if(tH===rH&&tA===rA)return 3;
+  var tw=tH>tA?'h':tH<tA?'a':'d';var rw=rH>rA?'h':rH<rA?'a':'d';
+  return tw===rw?1:0;
+}
+function renderLeaderboard(){
+  var d=gs();var res=d.results||{};var tips=d.tips||{};
+  var names=Object.keys(tips);
+  if(!names.length){document.getElementById('lblist').innerHTML='<div class="empty">Még nincs tippelő.</div>';return;}
+  var rows=names.map(function(n){
+    var tot=0,ex=0,win=0;
+    for(var i=0;i<ALL.length;i++){
+      var m=ALL[i];var rH=res[m.id+'h'];var rA=res[m.id+'a'];
+      if(rH===undefined)continue;
+      var p=calcPts(tips[n][m.id+'h'],tips[n][m.id+'a'],rH,rA);
+      if(p===3){tot+=3;ex++;}else if(p===1){tot+=1;win++;}
+    }
+    return{n:n,tot:tot,ex:ex,win:win};
+  });
+  rows.sort(function(a,b){return b.tot-a.tot||b.ex-a.ex;});
+  var medals=['🥇','🥈','🥉'];
+  var html='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    html+='<div class="lbrow sl '+(i===0?'top':'')+'" style="animation-delay:'+(i*.07)+'s">';
+    html+='<span class="lbrank">'+(medals[i]||(i+1))+'</span>';
+    html+='<span class="lbname">'+r.n+'</span>';
+    html+='<span class="lbdet">'+r.ex+'&times; <span class="pp pp3">3pt</span> &nbsp;'+r.win+'&times; <span class="pp pp1">1pt</span></span>';
+    html+='<span class="lbpts">'+r.tot+'<span>pt</span></span>';
+    html+='</div>';
+  }
+  document.getElementById('lblist').innerHTML=html;
+}
+
+function checkAdmin(){
+  if(document.getElementById('apw').value===ADMIN_PW){
+    adminOn=true;document.getElementById('ast').textContent='✓ Aktív';
+    document.getElementById('acontent').style.display='block';
+    renderAdminMatches();renderAdminPlayers();
+  }else{document.getElementById('ast').textContent='Hibás jelszó';}
+}
+function adminCard(m,rH,rA,ph,hl,al){
+  var pc=pillC(ph);
+  var html='<div class="mcard" style="margin-bottom:8px">';
+  html+='<div class="trow" style="margin-bottom:.5rem"><span class="tname">'+(hl||m.home)+'</span><div class="vsdot">vs</div><span class="tname">'+(al||m.away)+'</span>';
+  html+='<span class="pill '+pc+'" style="margin-left:6px">'+ph+'</span>';
+  if(rH!==undefined)html+='<span class="rbadge" style="margin-left:auto">'+rH+':'+rA+'</span>';
+  html+='</div><div class="irow"><label>Eredmény</label><div class="swrap">';
+  html+='<input type="number" class="numInput" min="0" max="20" id="r'+m.id+'h" value="'+(rH!==undefined?rH:'')+'" placeholder="0">';
+  html+='<span class="sdash">:</span>';
+  html+='<input type="number" class="numInput" min="0" max="20" id="r'+m.id+'a" value="'+(rA!==undefined?rA:'')+'" placeholder="0">';
+  html+='</div></div></div>';
+  return html;
+}
+function renderAdminMatches(){
+  var d=gs();var res=d.results||{};var kt=computeKoTeams(res);
+  var html='';var lastDay='';var lastR='';
+  for(var i=0;i<GM.length;i++){
+    var m=GM[i];
+    if(m.day!==lastDay){html+='<div class="dlabel">'+m.day+'</div>';lastDay=m.day;}
+    html+=adminCard(m,res[m.id+'h'],res[m.id+'a'],m.ph);
+  }
+  for(var j=0;j<KM.length;j++){
+    var km=KM[j];
+    if(km.round!==lastR){html+='<div class="dlabel" style="margin-top:.75rem">'+km.round+'</div>';lastR=km.round;}
+    html+=adminCard(km,res[km.id+'h'],res[km.id+'a'],km.round,kt[km.id+'_home'],kt[km.id+'_away']);
+  }
+  document.getElementById('amatches').innerHTML=html;
+}
+function renderAdminPlayers(){
+  var d=gs();var tips=d.tips||{};var pl=Object.entries(tips);
+  if(!pl.length){document.getElementById('aplayers').innerHTML='<div class="empty">Nincs tippelő.</div>';return;}
+  var html='';
+  for(var i=0;i<pl.length;i++){
+    var n=pl[i][0];var ti=pl[i][1];
+    var cnt=ALL.filter(function(m){return ti[m.id+'h']!==undefined;}).length;
+    html+='<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border)"><span style="font-weight:500">'+n+'</span><span style="color:var(--muted)">'+cnt+' meccs</span></div>';
+  }
+  document.getElementById('aplayers').innerHTML=html;
+}
+function saveResults(){
+  var d=gs();if(!d.results)d.results={};
+  for(var i=0;i<ALL.length;i++){
+    var m=ALL[i];
+    var hEl=document.getElementById('r'+m.id+'h');var aEl=document.getElementById('r'+m.id+'a');
+    if(hEl&&aEl&&hEl.value!==''&&aEl.value!==''){d.results[m.id+'h']=parseInt(hEl.value,10);d.results[m.id+'a']=parseInt(aEl.value,10);}
+  }
+  ss(d);showMsg('aok');updateStats();renderLeaderboard();renderAdminMatches();renderBracket();renderMatches();
+}
+function switchTab(name,el){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='lb')renderLeaderboard();
+  if(name==='bracket')renderBracket();
+  if(name==='admin'&&adminOn){renderAdminMatches();renderAdminPlayers();}
+}
+renderMatches();renderLeaderboard();updateStats();
+</script>
+</body>
+</html>
